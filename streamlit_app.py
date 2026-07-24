@@ -21,7 +21,7 @@ st.set_page_config(
 
 
 # ---------------------------------------------------------------------------
-# Configuración de conexión: st.secrets > variables de entorno > LM Studio local
+# Configuración de conexión: st.secrets > variables de entorno > Groq (nube)
 # ---------------------------------------------------------------------------
 def leer_config(nombre, defecto=""):
     try:
@@ -34,9 +34,9 @@ def leer_config(nombre, defecto=""):
 
 
 DEFAULTS = {
-    "base_url": leer_config("LM_STUDIO_BASE_URL", "http://localhost:1234/v1"),
-    "api_key": leer_config("LM_STUDIO_API_KEY", "lm-studio"),
-    "model": leer_config("LM_STUDIO_MODEL", "modelo-local"),
+    "base_url": leer_config("API_BASE_URL", leer_config("LM_STUDIO_BASE_URL", "https://api.groq.com/openai/v1")),
+    "api_key": leer_config("API_KEY", leer_config("LM_STUDIO_API_KEY", "")),
+    "model": leer_config("MODEL", leer_config("LM_STUDIO_MODEL", "llama-3.3-70b-versatile")),
 }
 
 if "config" not in st.session_state:
@@ -116,8 +116,9 @@ def mensaje_error_conexion():
 with st.sidebar:
     st.header("⚙️ Conexión del modelo")
     st.caption(
-        "Por defecto se usa LM Studio local. Para usar la app desplegada, "
-        "configura una API compatible con OpenAI (por ejemplo Groq, gratuita)."
+        "La app usa una API en la nube compatible con OpenAI (Groq por defecto, gratuita). "
+        "En la app desplegada la conexión se configura con los Secrets; aquí puedes cambiarla "
+        "solo para esta sesión."
     )
 
     with st.form("config_form"):
@@ -156,6 +157,12 @@ st.caption(
     "Analiza descripciones de proyectos informáticos y genera un plan de gestión con "
     "actividades, fases, riesgos, prioridades y próximos pasos."
 )
+
+if not st.session_state.config["api_key"]:
+    st.warning(
+        "⚠️ Falta configurar la API key. Si eres el administrador, agrégala en los Secrets "
+        "de Streamlit Cloud; también puedes ingresarla en la barra lateral para esta sesión."
+    )
 
 tab_nuevo, tab_consultar, tab_resultados, tab_historial = st.tabs(
     ["📝 Nuevo análisis", "💬 Consultar al agente", "💾 Resultados", "📋 Historial"]

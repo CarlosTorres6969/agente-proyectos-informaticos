@@ -4,8 +4,8 @@
 Agente de inteligencia artificial que analiza descripciones de proyectos informáticos y genera un plan básico de gestión que incluye resumen ejecutivo, actividades, fases, riesgos, recomendaciones, prioridades y próxima acción.
 
 Tiene dos modos de uso:
-- **Consola** (`app.py`): se ejecuta completamente en local utilizando LM Studio como servidor de inferencia.
-- **Web con Streamlit** (`streamlit_app.py`): interfaz web que puede ejecutarse en local (con LM Studio) o desplegarse en **Streamlit Community Cloud** usando cualquier API compatible con OpenAI (por ejemplo, Groq, que es gratuita).
+- **Web con Streamlit** (`streamlit_app.py`) — **modo principal**: interfaz web desplegada en **Streamlit Community Cloud**, conectada a una API en la nube compatible con OpenAI (Groq por defecto, gratuita). No requiere nada instalado en la máquina del usuario.
+- **Consola** (`app.py`) — modo alternativo local, utilizando LM Studio como servidor de inferencia.
 
 ## Requisitos
 - Windows, Linux o macOS
@@ -82,7 +82,7 @@ python app.py
 ```bash
 streamlit run streamlit_app.py
 ```
-Se abrirá automáticamente en `http://localhost:8501`. Por defecto se conecta a LM Studio local; la conexión también puede cambiarse desde la barra lateral de la app.
+Se abrirá automáticamente en `http://localhost:8501`. La app usa por defecto la API de Groq en la nube; la conexión puede cambiarse desde la barra lateral o con variables de entorno.
 
 ## Despliegue en Streamlit Community Cloud
 
@@ -100,10 +100,10 @@ LM Studio corre en `localhost`, por lo que la app desplegada en la nube **no pue
 4. En **Advanced settings → Secrets**, pegar:
 
 ```toml
-LM_STUDIO_BASE_URL = "https://api.groq.com/openai/v1"
-LM_STUDIO_API_KEY = "gsk_TU_CLAVE_AQUI"
-LM_STUDIO_MODEL = "llama-3.3-70b-versatile"
+API_KEY = "gsk_TU_CLAVE_AQUI"
 ```
+
+(La URL base y el modelo ya vienen configurados por defecto: Groq con `llama-3.3-70b-versatile`. Si se quiere usar otro proveedor, se pueden agregar también `API_BASE_URL` y `MODEL`.)
 
 5. Clic en **Deploy**
 
