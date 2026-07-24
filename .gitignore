@@ -1,0 +1,17 @@
+# Entorno y credenciales
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Streamlit secrets locales
+.streamlit/secrets.toml
+
+# Archivos locales que no van al repositorio
+AgenteIA_20211920141_JoseTorres.zip
+agente_proyectos_jose_torres/
+evidencias/
+reporte/

@@ -1,0 +1,40 @@
+--- PLAN DE PROYECTO: Sistema de control de inventario ---
+
+1. RESUMEN EJECUTIVO
+Se desarrollará una aplicación para control de inventario en 12 semanas,
+con un equipo de 2 programadores, 1 analista y 1 representante del cliente.
+El proyecto entregará una base de datos, aplicación web, manual de usuario,
+pruebas y capacitación.
+
+2. ACTIVIDADES PRINCIPALES
+- Levantamiento de requisitos
+- Diseño de base de datos
+- Desarrollo de backend
+- Desarrollo de frontend
+- Pruebas de integración
+- Capacitación y despliegue
+
+3. FASES DEL PROYECTO
+Fase 1: Análisis (semanas 1-2)
+Fase 2: Diseño (semanas 3-4)
+Fase 3: Desarrollo (semanas 5-9)
+Fase 4: Pruebas (semanas 10-11)
+Fase 5: Despliegue (semanas 12)
+
+4. RIESGOS IDENTIFICADOS
+- Presupuesto limitado
+- Información incompleta de productos
+- Disponibilidad parcial del cliente
+
+5. RECOMENDACIONES
+- Priorizar funcionalidades críticas
+- Reuniones semanales con el cliente
+- Documentar supuestos y decisiones
+
+6. PRIORIDADES
+- Crítica: Base de datos y módulo de entrada/salida
+- Alta: Aplicación web y reportes
+- Media: Manual de usuario y capacitación
+
+7. PRÓXIMA ACCIÓN
+Agendar reunión de inicio con el cliente para definir alcance detallado.

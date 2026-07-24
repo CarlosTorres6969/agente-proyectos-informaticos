@@ -1,0 +1,6 @@
+Nombre: Sistema de control de inventario
+Objetivo: Desarrollar una aplicación para controlar las entradas, salidas y existencias de productos de una pequeña empresa.
+Duración: 12 semanas
+Recursos: Dos programadores, un analista y un representante del cliente.
+Restricciones: Presupuesto limitado, información incompleta de los productos y disponibilidad parcial del cliente.
+Entregables: Base de datos, aplicación web, manual de usuario, pruebas y capacitación.
